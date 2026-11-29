@@ -46,6 +46,9 @@ Once approved, write under `plans/<slug>/`:
 - **Plan index:** `INDEX.md` with the dependency table, a `Status` column (`ready` for all new tasks), and the repo's verification commands (test, lint, typecheck).
 - Omit volatile file paths and throwaway snippets from task files; inline a compact schema or state shape only when prose would be ambiguous.
 
+### 5. Hand off to run-plan
+Stop once the plan files are written. Tell the user the next step is the `run-plan` skill on `plans/<slug>/`. Do not start implementing tasks here.
+
 ## Completion Criteria
 - The user has approved the task breakdown and blocking edges.
 - Every task exists as its own numbered markdown file under `plans/<slug>/tasks/` with checkable acceptance criteria and an agreed test seam.

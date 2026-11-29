@@ -54,7 +54,10 @@ Synthesize every decision into `plans/<slug>/PRD.md` (`<slug>` is a short kebab-
 - Use canonical `GLOSSARY.md` terms throughout and respect existing ADRs.
 - Keep decisions at the module / interface / contract level. Omit volatile file paths and throwaway snippets; inline a minimal schema or state-machine snippet only when it pins a decision more precisely than prose.
 
+### 6. Hand off to start-plan
+Stop once the PRD is saved. Tell the user the next step is the `start-plan` skill on `plans/<slug>/`, which slices the PRD into tasks. Do not suggest `run-plan`: it needs the `INDEX.md` and task files that only `start-plan` writes. Do not slice tasks or write code here, however small the feature.
+
 ## Completion Criteria
 - The design-tree frontier is empty and the user has confirmed shared understanding and testing seams.
 - `GLOSSARY.md` (if domain terms emerged) and any qualifying `docs/adr/` files are written.
-- `plans/<slug>/PRD.md` is saved and ready for the `start-plan` skill.
+- `plans/<slug>/PRD.md` is saved and the user has been pointed to the `start-plan` skill as the next step.

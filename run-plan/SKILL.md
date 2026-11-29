@@ -14,7 +14,7 @@ Execute every task in `plans/<slug>/` on one integration branch using strict **r
 ## Process
 
 ### 1. Load the plan and prepare the branch
-- Read `plans/<slug>/PRD.md`, `INDEX.md`, every `tasks/*.md`, `GLOSSARY.md` (if present), and relevant `docs/adr/` files.
+- Read `plans/<slug>/PRD.md`, `INDEX.md`, every `tasks/*.md`, `GLOSSARY.md` (if present), and relevant `docs/adr/` files. If `INDEX.md` or the task files are missing, stop and point the user to the `start-plan` skill — never build straight from a PRD.
 - Find the repo's exact test, lint, and typecheck commands — including Ruff, Mypy, and Vulture where configured — from its config (`pyproject.toml`, `package.json`, `Makefile`, CI workflows) and record them in `INDEX.md` if blank.
 - Create the integration branch (`feat/<slug>`) and record its base commit (`git rev-parse HEAD`) in `INDEX.md` for the final review diff. When resuming a run, switch to the branch and keep the recorded base.
 - *(Optional)* If tasks share non-obvious context, run one read-only exploration pass upfront and save compact pointers — including existing code the tasks can reuse — to `plans/<slug>/RESEARCH.md` so implementers can focus on coding.
