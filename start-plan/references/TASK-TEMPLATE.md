@@ -31,7 +31,9 @@
 
 **PRD:** `plans/<slug>/PRD.md`
 **Branch:** `feat/<slug>`
+**Base commit:** _(set by run-plan)_
 **Verify commands:** `<test cmd>` ; `<lint/typecheck cmd>`
+**Review:** pending
 
 | ID | Task | Blocked by | Status | File |
 | --- | --- | --- | --- | --- |
@@ -40,3 +42,5 @@
 ```
 
 Task status lives only in this table, so there is one place to update and nothing to drift. Valid values: `ready` (not started) | `in_progress` | `done` | `blocked` (needs a user decision; the reason goes in the task's Notes).
+
+`Base commit` and `Review` belong to `run-plan`. It records the base commit when it creates the branch, and sets `Review` to `done` once the two-axis review passes, which marks the whole run as finished.

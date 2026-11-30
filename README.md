@@ -150,7 +150,15 @@ The agent presents a task table (ID, title, `Blocked by`, deliverable, test seam
 
 The agent creates `feat/csv-export` and builds every task with red → green TDD. It runs your tests, linter and typechecker after each task and commits each task on its own. After the last task it runs a two-axis review and fixes the confirmed problems. Its handoff report lists the commits, the check results and any judgement calls it left alone. It does not merge.
 
-You can re-run `/run-plan` to resume after an interruption. `INDEX.md` records each task's status and the base commit.
+You can re-run `/run-plan` to resume after an interruption. It checks `INDEX.md` against the commits on the branch, picks the interrupted task back up and keeps any uncommitted work.
+
+To build one task per run, add `once`:
+
+```
+/run-plan csv-export once
+```
+
+Each run then does a single task and stops. When every task is done, the next run does the review and the handoff. This gives every task a fresh context on a long plan, and it is the building block for an unattended loop. The whole run is finished when the `Review` field in `INDEX.md` is `done`.
 
 ### Starting from existing code: `/improve-architecture`
 
@@ -185,11 +193,11 @@ Run this in a Python repo when you want refactoring candidates instead of a new 
    - **`Blocked by` edges** list true gates only. The graph must be acyclic.
    - **Nothing speculative.** Every task traces back to a PRD story or decision.
 3. **Review with you** as a table until you approve it.
-4. **Write files** from [TASK-TEMPLATE.md](start-plan/references/TASK-TEMPLATE.md), numbered so that blockers come first. `INDEX.md` holds status and verify commands.
+4. **Write files** from [TASK-TEMPLATE.md](start-plan/references/TASK-TEMPLATE.md), numbered so that blockers come first. `INDEX.md` holds each task's status, the verify commands and a `Review` field that starts as `pending`.
 
 ### `run-plan`: build, verify, review
 
-1. **Prepare.** Reads the plan and finds the repo's real test, lint and typecheck commands, including Ruff, Mypy and Vulture where configured. Creates `feat/<slug>` and records the base commit.
+1. **Prepare.** Reads the plan and finds the repo's real test, lint and typecheck commands, including Ruff, Mypy and Vulture where configured. Creates `feat/<slug>` and records the base commit. If the branch already exists, it resumes: a task with a commit counts as `done`, an interrupted `in_progress` task goes back to `ready` and runs first, and uncommitted work is kept.
 2. **Frontier loop.** Repeatedly picks the `ready` tasks whose blockers are `done`:
    - **Multi-agent mode** (independent tasks): one fresh subagent per task in its own worktree, given only context pointers. Each task merges back once its checks pass.
    - **Single-agent mode:** one task at a time on the integration branch.
@@ -199,6 +207,7 @@ Run this in a Python repo when you want refactoring candidates instead of a new 
    - **Standards:** repo standards, the engineering principles and Fowler's code smells.
    - **Spec:** missing requirements, scope creep and wrong behaviour.
    - The two axes run separately so neither hides the other. The agent fixes hard violations and spec defects, and applies judgement calls only when they plainly improve readability.
+   - Once the checks pass again, it sets the `Review` field in `INDEX.md` to `done`, which marks the run as finished.
 4. **Handoff.** Reports the branch, commits, check results and review outcome, and offers a short retro if anything got in the way.
 
 ### `improve-architecture`: codebase review → brief
@@ -221,7 +230,7 @@ your-repo/
 └── plans/<slug>/
     ├── BRIEF.md                # improve-architecture (only when the work starts from a review)
     ├── PRD.md                  # start-task
-    ├── INDEX.md                # start-plan: dependency table, status, verify commands, base commit
+    ├── INDEX.md                # start-plan: dependency table, status, verify commands, base commit, review status
     ├── RESEARCH.md             # run-plan (optional): shared pointers for implementers
     └── tasks/
         ├── 01-<task>.md        # acceptance criteria as checkboxes, Blocked by, test seam

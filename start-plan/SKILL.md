@@ -43,7 +43,7 @@ Iterate until the user approves.
 ### 4. Write the plan files
 Once approved, write under `plans/<slug>/`:
 - **One file per task:** `tasks/<NN>-<task-slug>.md` (numbered `01`, `02`, … with blockers first) using [references/TASK-TEMPLATE.md](references/TASK-TEMPLATE.md).
-- **Plan index:** `INDEX.md` with the dependency table, a `Status` column (`ready` for all new tasks), and the repo's verification commands (test, lint, typecheck).
+- **Plan index:** `INDEX.md` with the dependency table, a `Status` column (`ready` for all new tasks), the repo's verification commands (test, lint, typecheck), and the `Review` field set to `pending`.
 - Omit volatile file paths and throwaway snippets from task files; inline a compact schema or state shape only when prose would be ambiguous.
 
 ### 5. Hand off to run-plan
